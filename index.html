@@ -912,7 +912,7 @@ function parseWorkbook(wb){
         for(let ci=3;ci<dr.length;ci++){
           const dkey=dateKeys[ci-3];
           if(!dkey)continue;
-          const rawSv=String(dr[ci]||'').trim();
+          const rawSv = dr[ci] ? String(dr[ci]).trim() : '';
           if(!rawSv)continue;
           const normed=normShift(rawSv);
           shifts[dkey]=normed;
