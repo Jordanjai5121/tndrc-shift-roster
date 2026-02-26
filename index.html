@@ -447,13 +447,30 @@ let EMPLOYEES=[
 // Normalise shift value: trim spaces + map variants
 function normShift(raw){
   if(!raw) return '';
-  const s=String(raw).trim();
-  if(/shift\s*a/i.test(s)||s.includes('6AM')||s.includes('6am')) return SHIFT_A;
-  if(/shift\s*b/i.test(s)||s.includes('2PM')||s.includes('2pm')) return SHIFT_B;
-  if(/shift\s*c/i.test(s)||s.includes('10PM')||s.includes('10pm')) return SHIFT_C;
-  if(/general/i.test(s)) return SHIFT_G;
-  if(/weekly|week\s*off|off\s*day/i.test(s)) return SHIFT_W;
-  return s; // keep as-is if unrecognised
+
+  const s = String(raw).trim().toLowerCase();
+
+  // SHIFT A
+  if(s.includes('shift a') || s === 'a' || s.includes('6am'))
+    return SHIFT_A;
+
+  // SHIFT B
+  if(s.includes('shift b') || s === 'b' || s.includes('2pm'))
+    return SHIFT_B;
+
+  // SHIFT C  ⭐ FIXED
+  if(s.includes('shift c') || s === 'c' || s.includes('10pm') || s.includes('10 pm'))
+    return SHIFT_C;
+
+  // GENERAL
+  if(s.includes('general'))
+    return SHIFT_G;
+
+  // WEEK OFF
+  if(s.includes('week') || s.includes('off'))
+    return SHIFT_W;
+
+  return raw;
 }
 
 function dk(y,m,d){return`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
