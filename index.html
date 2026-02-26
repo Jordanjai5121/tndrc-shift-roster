@@ -3,234 +3,244 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TNDRC Shift Roster — March 2026</title>
+<title>TNDRC Shift Roster</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root {
-  --bg:#07090f; --surface:#0e1420; --surface2:#141c2e; --surface3:#1a2340;
-  --border:#1e2d45; --border2:#253550;
-  --accent:#00d4ff; --shiftA:#00c896; --shiftB:#3b82f6; --shiftC:#a855f7;
-  --general:#f59e0b; --woff:#ef4444; --text:#e2e8f0; --muted:#64748b; --success:#22c55e;
+:root{
+  --bg:#07090f;--surface:#0e1420;--surface2:#141c2e;--surface3:#1a2340;
+  --border:#1e2d45;--border2:#253550;
+  --accent:#00d4ff;--sA:#00c896;--sB:#3b82f6;--sC:#a855f7;
+  --sG:#f59e0b;--sW:#ef4444;--text:#e2e8f0;--muted:#64748b;--ok:#22c55e;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:var(--bg);color:var(--text);font-family:'Noto Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
-body::before{content:'';position:fixed;inset:0;
-  background-image:linear-gradient(rgba(0,212,255,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.022) 1px,transparent 1px);
-  background-size:44px 44px;pointer-events:none;z-index:0;}
-.wrap{max-width:1480px;margin:0 auto;padding:0 22px;position:relative;z-index:1;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(0,212,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.02) 1px,transparent 1px);
+  background-size:44px 44px;}
+.wrap{max-width:1480px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
 
 /* ── HEADER ── */
-header{padding:26px 0 20px;border-bottom:1px solid var(--border);margin-bottom:22px;}
-.hdr-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
-.logo-area{display:flex;align-items:center;gap:16px;}
-.logo-badge{width:56px;height:56px;background:linear-gradient(135deg,#00d4ff,#0055ff);border-radius:13px;
+header{padding:24px 0 18px;border-bottom:1px solid var(--border);margin-bottom:20px;}
+.hi{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.logo-area{display:flex;align-items:center;gap:14px;}
+.logo{width:54px;height:54px;background:linear-gradient(135deg,#00d4ff,#0044dd);border-radius:12px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;color:#fff;
-  letter-spacing:1px;box-shadow:0 0 22px rgba(0,212,255,0.35);line-height:1.1;text-align:center;}
-.hdr-titles h1{font-family:'Rajdhani',sans-serif;font-size:25px;font-weight:700;letter-spacing:3px;color:#fff;line-height:1;}
-.hdr-titles .sub{font-size:12px;color:var(--accent);margin-top:4px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;}
-.hdr-titles .loc{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:1px;}
-.hdr-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
-.hdr-month{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--accent);
-  letter-spacing:3px;text-transform:uppercase;border:1px solid rgba(0,212,255,0.3);
-  padding:7px 18px;border-radius:8px;background:rgba(0,212,255,0.05);}
-.hdr-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  letter-spacing:1px;box-shadow:0 0 20px rgba(0,212,255,.35);line-height:1.1;text-align:center;}
+.ht h1{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;letter-spacing:3px;color:#fff;line-height:1;}
+.ht .sub{font-size:11px;color:var(--accent);margin-top:4px;letter-spacing:1.5px;text-transform:uppercase;}
+.ht .loc{font-size:11px;color:var(--muted);margin-top:2px;}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.hactions{display:flex;gap:8px;flex-wrap:wrap;}
+
+/* ── MONTH NAV ── */
+.month-nav{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:6px 12px;}
+.mnav-btn{background:transparent;border:1px solid var(--border2);color:var(--muted);width:32px;height:32px;border-radius:7px;
+  cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.mnav-btn:hover{border-color:var(--accent);color:var(--accent);}
+.mnav-label{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;color:var(--accent);
+  letter-spacing:2px;text-transform:uppercase;min-width:160px;text-align:center;}
+.mnav-today{background:transparent;border:1px solid var(--border2);color:var(--muted);
+  padding:4px 12px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;transition:all .2s;}
+.mnav-today:hover{border-color:var(--accent);color:var(--accent);}
 
 /* ── BUTTONS ── */
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:8px;
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;
   border:1px solid var(--border2);background:var(--surface2);color:var(--text);
   font-family:'Noto Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;
   transition:all .2s;white-space:nowrap;}
-.btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,0.07);}
-.btn-accent{background:var(--accent)!important;color:#000!important;border-color:var(--accent)!important;font-weight:600;}
-.btn-accent:hover{background:#00b8e0!important;box-shadow:0 0 16px rgba(0,212,255,0.4);}
-.btn-green{background:rgba(34,197,94,0.12)!important;border-color:rgba(34,197,94,0.4)!important;color:var(--success)!important;}
-.btn-green:hover{background:rgba(34,197,94,0.22)!important;}
-.btn-orange{background:rgba(249,115,22,0.12)!important;border-color:rgba(249,115,22,0.4)!important;color:#f97316!important;}
-.btn-orange:hover{background:rgba(249,115,22,0.22)!important;}
+.btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,.07);}
+.btn-accent{background:var(--accent)!important;color:#000!important;border-color:var(--accent)!important;font-weight:700;}
+.btn-accent:hover{background:#00b8de!important;box-shadow:0 0 14px rgba(0,212,255,.4);}
+.btn-green{background:rgba(34,197,94,.12)!important;border-color:rgba(34,197,94,.4)!important;color:var(--ok)!important;}
+.btn-green:hover{background:rgba(34,197,94,.22)!important;}
+.btn-orange{background:rgba(249,115,22,.12)!important;border-color:rgba(249,115,22,.4)!important;color:#f97316!important;}
+.btn-orange:hover{background:rgba(249,115,22,.22)!important;}
 
 /* ── FILTER BAR ── */
-.filter-bar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;align-items:flex-end;
-  padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:12px;}
-.fg{display:flex;flex-direction:column;gap:5px;}
+.fbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-end;
+  padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;}
+.fg{display:flex;flex-direction:column;gap:4px;}
 .flbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;}
 select,input[type=text]{background:var(--surface2);border:1px solid var(--border2);color:var(--text);
-  padding:8px 12px;border-radius:8px;font-family:'Noto Sans',sans-serif;font-size:13px;
-  outline:none;transition:border-color .2s;min-width:160px;height:38px;}
-select:focus,input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,212,255,0.1);}
+  padding:8px 11px;border-radius:8px;font-family:'Noto Sans',sans-serif;font-size:13px;
+  outline:none;transition:border-color .2s;min-width:155px;height:38px;}
+select:focus,input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,212,255,.1);}
 
 /* ── TOOLBAR ── */
-.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
 .vtabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:4px;}
-.vtab{padding:7px 16px;border-radius:7px;border:none;background:transparent;color:var(--muted);
+.vtab{padding:6px 16px;border-radius:7px;border:none;background:transparent;color:var(--muted);
   font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:all .2s;}
 .vtab.active{background:var(--accent);color:#000;}
 .tr-right{display:flex;gap:8px;}
 
 /* ── LEGEND ── */
-.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;padding:11px 16px;
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding:10px 14px;
   background:var(--surface);border-radius:10px;border:1px solid var(--border);}
-.li{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);}
-.ld{width:9px;height:9px;border-radius:50%;}
+.li{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.ld{width:8px;height:8px;border-radius:50%;}
 
-/* ── SUMMARY STATS BANNER ── */
-.summary-banner{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:22px;}
-.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;}
-.sum-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px;}
-.sum-val{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;line-height:1;}
-.sum-sub{font-size:10px;color:var(--muted);margin-top:2px;}
+/* ── SUMMARY BANNER ── */
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:20px;}
+.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px;text-align:center;}
+.slbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:3px;}
+.sval{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;line-height:1;}
+.ssub{font-size:10px;color:var(--muted);margin-top:1px;}
 
-/* ── TEAM DIVIDER ── */
-.team-div{margin:4px 0 12px;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;
-  color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;padding:7px 6px;
+/* ── TEAM DIV ── */
+.tdiv{margin:4px 0 12px;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;
+  color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;padding:6px 4px;
   border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
-.tc-badge{font-size:11px;padding:2px 8px;border-radius:12px;background:var(--surface2);
+.tcnt{font-size:11px;padding:2px 7px;border-radius:12px;background:var(--surface2);
   color:var(--accent);border:1px solid var(--border2);letter-spacing:0;font-weight:600;}
 
-/* ── EMP CARD ── */
-.emp-section{margin-bottom:18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s;}
-.emp-section:hover{border-color:rgba(0,212,255,0.22);box-shadow:0 0 18px rgba(0,212,255,0.04);}
-.emp-header{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--border);background:var(--surface2);flex-wrap:wrap;}
-.emp-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+/* ── EMP SECTION ── */
+.esec{margin-bottom:16px;background:var(--surface);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:border-color .2s;}
+.esec:hover{border-color:rgba(0,212,255,.2);}
+.ehdr{display:flex;align-items:center;gap:11px;padding:12px 15px;border-bottom:1px solid var(--border);background:var(--surface2);flex-wrap:wrap;}
+.eavt{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;color:#fff;flex-shrink:0;}
-.emp-info{flex:1;min-width:100px;}
-.emp-name{font-weight:600;font-size:15px;color:#fff;}
-.emp-meta{font-size:12px;color:var(--muted);margin-top:2px;}
-
-/* individual shift count pills in header */
-.emp-counts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
-.cp{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;font-family:'Rajdhani',sans-serif;letter-spacing:.5px;display:flex;align-items:center;gap:4px;}
-.cp-a{background:rgba(0,200,150,0.15);color:var(--shiftA);border:1px solid rgba(0,200,150,0.35);}
-.cp-b{background:rgba(59,130,246,0.15);color:var(--shiftB);border:1px solid rgba(59,130,246,0.35);}
-.cp-c{background:rgba(168,85,247,0.15);color:var(--shiftC);border:1px solid rgba(168,85,247,0.35);}
-.cp-g{background:rgba(245,158,11,0.15);color:var(--general);border:1px solid rgba(245,158,11,0.35);}
-.cp-w{background:rgba(239,68,68,0.12);color:var(--woff);border:1px solid rgba(239,68,68,0.35);}
-
-.emp-hdr-btns{display:flex;align-items:center;gap:6px;}
-.ebt{padding:5px 12px;border-radius:6px;border:1px solid var(--border2);background:var(--surface3);
+.einf{flex:1;min-width:90px;}
+.ename{font-weight:600;font-size:14px;color:#fff;}
+.emeta{font-size:11px;color:var(--muted);margin-top:2px;}
+.ecounts{display:flex;gap:5px;flex-wrap:wrap;}
+.cp{font-size:11px;font-weight:700;padding:2px 9px;border-radius:16px;font-family:'Rajdhani',sans-serif;letter-spacing:.4px;display:flex;align-items:center;gap:3px;}
+.cpa{background:rgba(0,200,150,.15);color:var(--sA);border:1px solid rgba(0,200,150,.3);}
+.cpb{background:rgba(59,130,246,.15);color:var(--sB);border:1px solid rgba(59,130,246,.3);}
+.cpc{background:rgba(168,85,247,.15);color:var(--sC);border:1px solid rgba(168,85,247,.3);}
+.cpg{background:rgba(245,158,11,.15);color:var(--sG);border:1px solid rgba(245,158,11,.3);}
+.cpw{background:rgba(239,68,68,.12);color:var(--sW);border:1px solid rgba(239,68,68,.3);}
+.ehbtns{display:flex;align-items:center;gap:5px;}
+.ebt{padding:5px 11px;border-radius:6px;border:1px solid var(--border2);background:var(--surface3);
   color:var(--muted);font-size:12px;cursor:pointer;transition:all .2s;white-space:nowrap;}
 .ebt:hover{border-color:var(--accent);color:var(--accent);}
-.chevron{color:var(--muted);font-size:16px;transition:transform .3s;cursor:pointer;flex-shrink:0;}
-.emp-section.collapsed .chevron{transform:rotate(-90deg);}
+.chev{color:var(--muted);font-size:15px;transition:transform .3s;cursor:pointer;flex-shrink:0;}
+.esec.collapsed .chev{transform:rotate(-90deg);}
 
-/* ── EMP BODY: split layout ── */
-.emp-body{display:flex;gap:0;flex-wrap:wrap;}
-.cal-wrap{flex:1;min-width:320px;padding:14px 16px;overflow-x:auto;}
-.stats-panel{width:220px;background:var(--surface2);border-left:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;}
-.sp-title{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
-.sp-row{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:8px;border:1px solid transparent;}
-.sp-row.sa{background:rgba(0,200,150,0.1);border-color:rgba(0,200,150,0.25);}
-.sp-row.sb{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.25);}
-.sp-row.sc{background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.25);}
-.sp-row.sg{background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.25);}
-.sp-row.sw{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.25);}
-.sp-name{font-size:12px;font-weight:500;}
-.sp-row.sa .sp-name{color:var(--shiftA);}
-.sp-row.sb .sp-name{color:var(--shiftB);}
-.sp-row.sc .sp-name{color:var(--shiftC);}
-.sp-row.sg .sp-name{color:var(--general);}
-.sp-row.sw .sp-name{color:var(--woff);}
-.sp-count{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;line-height:1;}
-.sp-row.sa .sp-count{color:var(--shiftA);}
-.sp-row.sb .sp-count{color:var(--shiftB);}
-.sp-row.sc .sp-count{color:var(--shiftC);}
-.sp-row.sg .sp-count{color:var(--general);}
-.sp-row.sw .sp-count{color:var(--woff);}
-.sp-bar-wrap{height:4px;background:var(--border);border-radius:2px;margin-top:3px;overflow:hidden;}
-.sp-bar{height:100%;border-radius:2px;transition:width .4s ease;}
-.sp-total{font-size:11px;color:var(--muted);text-align:center;padding-top:4px;border-top:1px solid var(--border);}
+/* ── EMP BODY ── */
+.ebody{display:flex;flex-wrap:wrap;}
+.calwrap{flex:1;min-width:300px;padding:12px 14px;overflow-x:auto;}
+.spanel{width:215px;background:var(--surface2);border-left:1px solid var(--border);padding:14px;display:flex;flex-direction:column;gap:8px;flex-shrink:0;}
+.sptitle{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px;}
+.sprow{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;border-radius:8px;border:1px solid transparent;}
+.sprow.ra{background:rgba(0,200,150,.1);border-color:rgba(0,200,150,.22);}
+.sprow.rb{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.22);}
+.sprow.rc{background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.22);}
+.sprow.rg{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.22);}
+.sprow.rw{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.22);}
+.spname{font-size:11px;font-weight:500;}
+.sprow.ra .spname{color:var(--sA);}.sprow.rb .spname{color:var(--sB);}.sprow.rc .spname{color:var(--sC);}
+.sprow.rg .spname{color:var(--sG);}.sprow.rw .spname{color:var(--sW);}
+.spcnt{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;line-height:1;}
+.sprow.ra .spcnt{color:var(--sA);}.sprow.rb .spcnt{color:var(--sB);}.sprow.rc .spcnt{color:var(--sC);}
+.sprow.rg .spcnt{color:var(--sG);}.sprow.rw .spcnt{color:var(--sW);}
+.spbar{height:3px;background:var(--border);border-radius:2px;margin-top:2px;overflow:hidden;width:80px;}
+.spbfill{height:100%;border-radius:2px;transition:width .4s ease;}
+.sptot{font-size:11px;color:var(--muted);text-align:center;padding-top:6px;border-top:1px solid var(--border);}
 
-/* ── CALENDAR GRID ── */
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;min-width:480px;}
+/* ── CALENDAR ── */
+.cmonth-hdr{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;color:var(--muted);
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;padding:0 2px;}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;min-width:420px;}
 .cdh{text-align:center;font-size:10px;font-weight:600;color:var(--muted);padding:4px 0;text-transform:uppercase;letter-spacing:1px;}
 .cc{border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:3px 1px;text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s;
-  position:relative;min-height:50px;}
-.cc:hover{transform:scale(1.08);z-index:2;box-shadow:0 4px 12px rgba(0,0,0,0.4);}
+  position:relative;min-height:48px;}
+.cc:hover{transform:scale(1.09);z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.4);}
 .cc.empty{background:transparent;cursor:default;pointer-events:none;}
-.cc .dn{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;line-height:1;margin-bottom:2px;}
-.cc .sl{font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;line-height:1.1;}
-.shift-a{background:rgba(0,200,150,0.14);border:1px solid rgba(0,200,150,0.4);color:var(--shiftA);}
-.shift-b{background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.4);color:var(--shiftB);}
-.shift-c{background:rgba(168,85,247,0.14);border:1px solid rgba(168,85,247,0.4);color:var(--shiftC);}
-.shift-g{background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.4);color:var(--general);}
-.shift-w{background:rgba(239,68,68,0.11);border:1px solid rgba(239,68,68,0.3);color:var(--woff);}
-.shift-none{background:var(--surface2);border:1px solid var(--border);color:var(--muted);}
+.cc.today{box-shadow:inset 0 0 0 2px #fff !important;}
+.dn{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;line-height:1;margin-bottom:2px;}
+.sl{font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;line-height:1.1;}
+.sa{background:rgba(0,200,150,.14);border:1px solid rgba(0,200,150,.4);color:var(--sA);}
+.sb{background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.4);color:var(--sB);}
+.sc{background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.4);color:var(--sC);}
+.sg{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);color:var(--sG);}
+.sw{background:rgba(239,68,68,.11);border:1px solid rgba(239,68,68,.3);color:var(--sW);}
+.sn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);}
 
-/* ── TABLE VIEW ── */
-.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;}
+/* ── TABLE ── */
+.twrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;}
 table{width:100%;border-collapse:collapse;font-size:12px;}
 th{background:var(--surface2);padding:8px 4px;text-align:center;font-family:'Rajdhani',sans-serif;
-  font-weight:600;font-size:11px;color:var(--muted);letter-spacing:1px;border-bottom:1px solid var(--border);
+  font-weight:600;font-size:10px;color:var(--muted);letter-spacing:1px;border-bottom:1px solid var(--border);
   white-space:nowrap;position:sticky;top:0;z-index:5;}
-th.cn{text-align:left;padding-left:12px;min-width:150px;}
-th.cc2{text-align:left;padding-left:8px;min-width:82px;}
-th.ct{text-align:left;padding-left:8px;min-width:80px;}
-td{padding:6px 4px;text-align:center;border-bottom:1px solid rgba(30,45,69,.5);
-  white-space:nowrap;min-width:32px;font-size:11px;font-weight:700;cursor:pointer;}
-td.cn{text-align:left;padding-left:12px;font-weight:500;color:#fff;cursor:default;}
-td.cc2{text-align:left;padding-left:8px;color:var(--muted);font-family:'Rajdhani',sans-serif;font-size:12px;cursor:default;}
+th.cn{text-align:left;padding-left:11px;min-width:145px;}
+th.cco{text-align:left;padding-left:8px;min-width:80px;}
+th.ct{text-align:left;padding-left:8px;min-width:75px;}
+td{padding:6px 3px;text-align:center;border-bottom:1px solid rgba(30,45,69,.5);
+  white-space:nowrap;min-width:30px;font-size:11px;font-weight:700;cursor:pointer;}
+td.cn{text-align:left;padding-left:11px;font-weight:500;color:#fff;cursor:default;}
+td.cco{text-align:left;padding-left:8px;color:var(--muted);font-family:'Rajdhani',sans-serif;font-size:12px;cursor:default;}
 td.ct{text-align:left;padding-left:8px;color:var(--muted);font-size:11px;cursor:default;}
-tr:hover td:not(.cn):not(.cc2):not(.ct){filter:brightness(1.3);}
-.cell-a{color:var(--shiftA);} .cell-b{color:var(--shiftB);} .cell-c{color:var(--shiftC);}
-.cell-g{color:var(--general);} .cell-w{color:var(--woff);}
+tr:hover td:not(.cn):not(.cco):not(.ct){filter:brightness(1.3);}
+.ca{color:var(--sA);}.cb{color:var(--sB);}.cc2{color:var(--sC);}.cg{color:var(--sG);}.cw{color:var(--sW);}
 .tsep td{background:var(--surface3);color:var(--muted);font-family:'Rajdhani',sans-serif;
-  font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;
-  padding:7px 12px;text-align:left;cursor:default;border-top:1px solid var(--border2);}
+  font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  padding:6px 11px;text-align:left;cursor:default;border-top:1px solid var(--border2);}
 
 /* ── MODALS ── */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);
-  backdrop-filter:blur(5px);z-index:1000;align-items:center;justify-content:center;padding:20px;}
-.modal-overlay.open{display:flex;}
-.modal{background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:26px;
-  width:100%;max-width:480px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:mIn .25s ease;}
-.modal-wide{max-width:740px;max-height:88vh;overflow-y:auto;}
-@keyframes mIn{from{opacity:0;transform:scale(.95) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
-.modal-title{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:#fff;letter-spacing:1px;margin-bottom:4px;}
-.modal-sub{font-size:13px;color:var(--muted);margin-bottom:18px;}
-.mf{margin-bottom:15px;}
-.mf label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px;}
-.mf select,.mf input{width:100%;min-width:unset;height:auto;padding:10px 13px;font-size:14px;border-radius:8px;}
-.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;}
+.mov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);
+  backdrop-filter:blur(5px);z-index:1000;align-items:center;justify-content:center;padding:16px;}
+.mov.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:24px;
+  width:100%;max-width:460px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:mIn .2s ease;}
+.mwide{max-width:720px;max-height:88vh;overflow-y:auto;}
+@keyframes mIn{from{opacity:0;transform:scale(.95) translateY(10px);}to{opacity:1;transform:none;}}
+.mtitle{font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700;color:#fff;letter-spacing:1px;margin-bottom:3px;}
+.msub{font-size:13px;color:var(--muted);margin-bottom:16px;}
+.mf{margin-bottom:14px;}
+.mf label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:5px;}
+.mf select,.mf input{width:100%;min-width:unset;height:auto;padding:10px 12px;font-size:14px;border-radius:8px;}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;}
 
 /* Edit All Grid */
-.ea-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px;}
-.ea-hdr{text-align:center;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1px;padding:3px 0;}
-.ea-cell{display:flex;flex-direction:column;align-items:center;gap:3px;}
-.ea-dn{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;color:var(--muted);}
-.ea-cell select{width:100%;min-width:unset;padding:3px 2px;font-size:10px;border-radius:5px;height:26px;text-align:center;}
-.ea-cell select.shift-a{border-color:rgba(0,200,150,.5);color:var(--shiftA);}
-.ea-cell select.shift-b{border-color:rgba(59,130,246,.5);color:var(--shiftB);}
-.ea-cell select.shift-c{border-color:rgba(168,85,247,.5);color:var(--shiftC);}
-.ea-cell select.shift-g{border-color:rgba(245,158,11,.5);color:var(--general);}
-.ea-cell select.shift-w{border-color:rgba(239,68,68,.5);color:var(--woff);}
+.eagrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;}
+.eahdr{text-align:center;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1px;padding:3px 0;}
+.eacell{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.eadn{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;color:var(--muted);}
+.eacell select{width:100%;min-width:unset;padding:3px 2px;font-size:10px;border-radius:5px;height:25px;text-align:center;}
+.eacell select.sa{border-color:rgba(0,200,150,.5);color:var(--sA);}
+.eacell select.sb{border-color:rgba(59,130,246,.5);color:var(--sB);}
+.eacell select.sc{border-color:rgba(168,85,247,.5);color:var(--sC);}
+.eacell select.sg{border-color:rgba(245,158,11,.5);color:var(--sG);}
+.eacell select.sw{border-color:rgba(239,68,68,.5);color:var(--sW);}
 
-/* Import drop zone */
-.drop-zone{border:2px dashed var(--border2);border-radius:12px;padding:32px;text-align:center;
+/* Drop Zone */
+.dropz{border:2px dashed var(--border2);border-radius:12px;padding:28px;text-align:center;
   cursor:pointer;transition:all .2s;color:var(--muted);}
-.drop-zone:hover,.drop-zone.drag{border-color:var(--accent);background:rgba(0,212,255,0.05);color:var(--accent);}
-.drop-zone input{display:none;}
-.dz-icon{font-size:36px;margin-bottom:10px;}
-.dz-txt{font-size:14px;font-weight:500;}
-.dz-sub{font-size:12px;margin-top:4px;opacity:.7;}
-.import-preview{margin-top:16px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;max-height:200px;overflow-y:auto;font-size:12px;}
-.ip-row{padding:4px 0;border-bottom:1px solid var(--border);color:var(--text);display:flex;gap:8px;}
-.ip-code{color:var(--accent);font-family:'Rajdhani',sans-serif;min-width:80px;}
-.ip-name{flex:1;}
-.ip-team{color:var(--muted);font-size:11px;}
+.dropz:hover,.dropz.drag{border-color:var(--accent);background:rgba(0,212,255,.05);color:var(--accent);}
+.dropz input{display:none;}
+.dzicon{font-size:34px;margin-bottom:8px;}
+.dztxt{font-size:13px;font-weight:500;}
+.dzsub{font-size:12px;margin-top:3px;opacity:.7;}
+.iprev{margin-top:14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px;max-height:220px;overflow-y:auto;font-size:12px;}
+.iprow{padding:4px 0;border-bottom:1px solid var(--border);color:var(--text);display:flex;gap:7px;align-items:center;}
+.ipcode{color:var(--accent);font-family:'Rajdhani',sans-serif;min-width:75px;}
+.ipname{flex:1;}
+.ipteam{color:var(--muted);font-size:11px;}
+
+/* Debug info area */
+.dbg{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:11px;color:var(--muted);max-height:120px;overflow-y:auto;display:none;}
 
 /* TOAST */
-.toast{position:fixed;bottom:26px;right:26px;background:var(--surface2);border:1px solid var(--success);
-  color:var(--success);padding:11px 18px;border-radius:10px;font-size:13px;font-weight:500;
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface2);border:1px solid var(--ok);
+  color:var(--ok);padding:10px 18px;border-radius:10px;font-size:13px;font-weight:500;
   z-index:2000;transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);
   box-shadow:0 8px 24px rgba(0,0,0,.4);}
 .toast.show{transform:translateY(0);opacity:1;}
-.toast.err{border-color:var(--woff);color:var(--woff);}
-.toast.warn{border-color:var(--general);color:var(--general);}
+.toast.err{border-color:var(--sW);color:var(--sW);}
+.toast.warn{border-color:var(--sG);color:var(--sG);}
 
-.no-results{text-align:center;padding:60px 20px;color:var(--muted);font-size:16px;}
-@media(max-width:640px){.hdr-titles h1{font-size:18px;}.stats-panel{width:100%;border-left:none;border-top:1px solid var(--border);}.ea-grid{grid-template-columns:repeat(4,1fr);}}
+.nores{text-align:center;padding:50px 20px;color:var(--muted);font-size:15px;}
+@media(max-width:640px){
+  .ht h1{font-size:17px;}
+  .ecounts{display:none;}
+  .spanel{width:100%;border-left:none;border-top:1px solid var(--border);}
+  .eagrid{grid-template-columns:repeat(4,1fr);}
+}
 </style>
 </head>
 <body>
@@ -238,18 +248,24 @@ tr:hover td:not(.cn):not(.cc2):not(.ct){filter:brightness(1.3);}
 
 <!-- HEADER -->
 <header>
-  <div class="hdr-inner">
+  <div class="hi">
     <div class="logo-area">
-      <div class="logo-badge">TN<br>DRC</div>
-      <div class="hdr-titles">
+      <div class="logo">TN<br>DRC</div>
+      <div class="ht">
         <h1>SHIFT ROSTER</h1>
         <div class="sub">Tamil Nadu Disaster Recovery Center</div>
         <div class="loc">📍 Trichy, Tamil Nadu</div>
       </div>
     </div>
-    <div class="hdr-right">
-      <div class="hdr-month">March 2026</div>
-      <div class="hdr-actions">
+    <div class="hr">
+      <!-- Month Navigation -->
+      <div class="month-nav">
+        <button class="mnav-btn" onclick="changeMonth(-1)" title="Previous Month">&#8249;</button>
+        <span class="mnav-label" id="mnav-label">March 2026</span>
+        <button class="mnav-btn" onclick="changeMonth(1)" title="Next Month">&#8250;</button>
+        <button class="mnav-today" onclick="goToToday()">Today</button>
+      </div>
+      <div class="hactions">
         <button class="btn btn-orange" onclick="openImport()">⬆ Import Excel</button>
         <button class="btn btn-green" onclick="exportExcel()">⬇ Export Excel</button>
         <button class="btn btn-accent" onclick="openAddEmp()">＋ Add Employee</button>
@@ -259,16 +275,14 @@ tr:hover td:not(.cn):not(.cc2):not(.ct){filter:brightness(1.3);}
 </header>
 
 <!-- SUMMARY BANNER -->
-<div class="summary-banner" id="summaryBanner"></div>
+<div class="sum-grid" id="sumBanner"></div>
 
 <!-- FILTER BAR -->
-<div class="filter-bar">
+<div class="fbar">
   <div class="fg">
     <span class="flbl">Team</span>
     <select id="fTeam" onchange="applyFilters()">
       <option value="">All Teams</option>
-      <option value="Technical Support Team">Technical Support Team</option>
-      <option value="Helpdesk Team">Helpdesk Team</option>
     </select>
   </div>
   <div class="fg">
@@ -303,32 +317,28 @@ tr:hover td:not(.cn):not(.cc2):not(.ct){filter:brightness(1.3);}
 
 <!-- LEGEND -->
 <div class="legend">
-  <div class="li"><div class="ld" style="background:#00c896"></div>Shift A — 6AM–2PM</div>
-  <div class="li"><div class="ld" style="background:#3b82f6"></div>Shift B — 2PM–10PM</div>
-  <div class="li"><div class="ld" style="background:#a855f7"></div>Shift C — 10PM–6AM</div>
-  <div class="li"><div class="ld" style="background:#f59e0b"></div>General Shift</div>
-  <div class="li"><div class="ld" style="background:#ef4444"></div>Week Off</div>
+  <div class="li"><div class="ld" style="background:var(--sA)"></div>Shift A — 6AM–2PM</div>
+  <div class="li"><div class="ld" style="background:var(--sB)"></div>Shift B — 2PM–10PM</div>
+  <div class="li"><div class="ld" style="background:var(--sC)"></div>Shift C — 10PM–6AM</div>
+  <div class="li"><div class="ld" style="background:var(--sG)"></div>General Shift</div>
+  <div class="li"><div class="ld" style="background:var(--sW)"></div>Week Off</div>
   <div class="li" style="margin-left:auto;font-size:11px;color:var(--accent)">💡 Click any day cell to edit</div>
 </div>
 
-<!-- CALENDAR VIEW -->
+<!-- VIEWS -->
 <div id="calView"></div>
+<div id="tblView" style="display:none"><div class="twrap"><table><thead id="tHead"></thead><tbody id="tBody"></tbody></table></div></div>
 
-<!-- TABLE VIEW -->
-<div id="tblView" style="display:none">
-  <div class="table-wrap"><table><thead id="tHead"></thead><tbody id="tBody"></tbody></table></div>
-</div>
-
-<p style="color:var(--muted);font-size:12px;text-align:center;padding:30px 0 18px;">
-  TNDRC — Tamil Nadu Disaster Recovery Center &nbsp;|&nbsp; Trichy, Tamil Nadu &nbsp;|&nbsp; March 2026
+<p style="color:var(--muted);font-size:11px;text-align:center;padding:28px 0 16px;">
+  TNDRC — Tamil Nadu Disaster Recovery Center &nbsp;|&nbsp; Trichy, Tamil Nadu
 </p>
 </div>
 
 <!-- EDIT SINGLE SHIFT -->
-<div class="modal-overlay" id="editModal">
+<div class="mov" id="editModal">
   <div class="modal">
-    <div class="modal-title" id="editTitle">Edit Shift</div>
-    <div class="modal-sub" id="editSub"></div>
+    <div class="mtitle" id="editTitle">Edit Shift</div>
+    <div class="msub" id="editSub"></div>
     <div class="mf">
       <label>Shift Assignment</label>
       <select id="editSel">
@@ -339,7 +349,7 @@ tr:hover td:not(.cn):not(.cc2):not(.ct){filter:brightness(1.3);}
         <option value="Weekly Off day">Weekly Off Day</option>
       </select>
     </div>
-    <div class="modal-actions">
+    <div class="mact">
       <button class="btn" onclick="closeM('editModal')">Cancel</button>
       <button class="btn btn-accent" onclick="saveEdit()">✓ Save</button>
     </div>
@@ -347,77 +357,80 @@ tr:hover td:not(.cn):not(.cc2):not(.ct){filter:brightness(1.3);}
 </div>
 
 <!-- ADD EMPLOYEE -->
-<div class="modal-overlay" id="addModal">
+<div class="mov" id="addModal">
   <div class="modal">
-    <div class="modal-title">Add New Employee</div>
-    <div class="modal-sub">All 31 days default to General Shift — edit individually after adding</div>
+    <div class="mtitle">Add New Employee</div>
+    <div class="msub">All days default to General Shift — edit individually after adding</div>
     <div class="mf"><label>Employee Code</label><input type="text" id="nCode" placeholder="e.g. 19001 or SDS04500"></div>
     <div class="mf"><label>Employee Name</label><input type="text" id="nName" placeholder="Full name"></div>
-    <div class="mf">
-      <label>Team</label>
-      <select id="nTeam">
-        <option value="Technical Support Team">Technical Support Team</option>
-        <option value="Helpdesk Team">Helpdesk Team</option>
-      </select>
-    </div>
-    <div class="modal-actions">
+    <div class="mf"><label>Team</label><select id="nTeam"></select></div>
+    <div class="mact">
       <button class="btn" onclick="closeM('addModal')">Cancel</button>
-      <button class="btn btn-accent" onclick="saveNewEmp()">＋ Add Employee</button>
+      <button class="btn btn-accent" onclick="saveNewEmp()">＋ Add</button>
     </div>
   </div>
 </div>
 
 <!-- EDIT ALL SHIFTS -->
-<div class="modal-overlay" id="eaModal">
-  <div class="modal modal-wide">
-    <div class="modal-title" id="eaTitle">Edit All Shifts</div>
-    <div class="modal-sub" id="eaSub"></div>
+<div class="mov" id="eaModal">
+  <div class="modal mwide">
+    <div class="mtitle" id="eaTitle">Edit All Shifts</div>
+    <div class="msub" id="eaSub"></div>
     <div id="eaGrid"></div>
-    <div class="modal-actions">
+    <div class="mact">
       <button class="btn" onclick="closeM('eaModal')">Cancel</button>
-      <button class="btn btn-accent" onclick="saveAllShifts()">✓ Save All 31 Days</button>
+      <button class="btn btn-accent" onclick="saveAllShifts()">✓ Save All Days</button>
     </div>
   </div>
 </div>
 
 <!-- IMPORT EXCEL -->
-<div class="modal-overlay" id="importModal">
-  <div class="modal modal-wide">
-    <div class="modal-title">⬆ Import Excel Sheet</div>
-    <div class="modal-sub">Upload your Shift_master_.xlsx — employees will be added/updated automatically</div>
-
-    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()"
+<div class="mov" id="importModal">
+  <div class="modal mwide">
+    <div class="mtitle">⬆ Import Excel Sheet</div>
+    <div class="msub">Upload your Shift_master_.xlsx — employees & shifts will be detected automatically</div>
+    <div class="dropz" id="dropZone" onclick="document.getElementById('fileInp').click()"
       ondragover="event.preventDefault();this.classList.add('drag')"
       ondragleave="this.classList.remove('drag')"
       ondrop="handleDrop(event)">
-      <input type="file" id="fileInput" accept=".xlsx,.xls" onchange="handleFile(this.files[0])">
-      <div class="dz-icon">📄</div>
-      <div class="dz-txt">Click to choose Excel file or drag & drop here</div>
-      <div class="dz-sub">Supports .xlsx and .xls format</div>
+      <input type="file" id="fileInp" accept=".xlsx,.xls" onchange="handleFile(this.files[0])">
+      <div class="dzicon">📄</div>
+      <div class="dztxt">Click to choose file or drag & drop here</div>
+      <div class="dzsub">Supports .xlsx and .xls — same format as your Shift_master_ file</div>
     </div>
-
-    <div id="importPreview" style="display:none">
-      <div class="modal-sub" style="margin-top:14px;margin-bottom:8px" id="previewTitle"></div>
-      <div class="import-preview" id="previewList"></div>
+    <div id="impPrev" style="display:none">
+      <div class="msub" style="margin-top:12px;margin-bottom:6px" id="prevTitle"></div>
+      <div class="iprev" id="prevList"></div>
     </div>
-
-    <div class="modal-actions" style="margin-top:16px;">
+    <div class="dbg" id="dbgLog"></div>
+    <div class="mact" style="margin-top:14px;">
       <button class="btn" onclick="closeM('importModal');resetImport()">Cancel</button>
-      <button class="btn btn-accent" id="importBtn" style="display:none" onclick="confirmImport()">✓ Import Employees</button>
+      <button class="btn btn-accent" id="impBtn" style="display:none" onclick="confirmImport()">✓ Import Now</button>
     </div>
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
-const M1DOW=0; // March 1 2026 = Sunday
+// ── CONSTANTS ──────────────────────────────────────────
 const DNAMES=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const COLORS=['#00c896','#3b82f6','#a855f7','#f59e0b','#ef4444','#06b6d4','#84cc16','#f97316','#ec4899','#14b8a6'];
-const OPTS_HTML=`<option value="Shift A(6AM-2PM)">A — 6AM–2PM</option><option value="Shift B(2PM-10PM)">B — 2PM–10PM</option><option value="Shift C(10PM-6AM)">C — 10PM–6AM</option><option value="General Shift">General</option><option value="Weekly Off day">Week Off</option>`;
-const OPTS_FULL=`<option value="Shift A(6AM-2PM)">Shift A — 6AM to 2PM</option><option value="Shift B(2PM-10PM)">Shift B — 2PM to 10PM</option><option value="Shift C(10PM-6AM)">Shift C — 10PM to 6AM</option><option value="General Shift">General Shift</option><option value="Weekly Off day">Weekly Off Day</option>`;
+const MNAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const COLORS=['#00c896','#3b82f6','#a855f7','#f59e0b','#ef4444','#06b6d4','#84cc16','#f97316','#ec4899','#14b8a6','#8b5cf6','#10b981'];
 
+// Canonical shift values (no trailing spaces)
+const SHIFT_A='Shift A(6AM-2PM)';
+const SHIFT_B='Shift B(2PM-10PM)';
+const SHIFT_C='Shift C(10PM-6AM)';
+const SHIFT_G='General Shift';
+const SHIFT_W='Weekly Off day';
+
+const OPTS_SHORT=`<option value="${SHIFT_A}">A — 6AM–2PM</option><option value="${SHIFT_B}">B — 2PM–10PM</option><option value="${SHIFT_C}">C — 10PM–6AM</option><option value="${SHIFT_G}">General</option><option value="${SHIFT_W}">Week Off</option>`;
+
+// Current viewing month/year
+let curYear=2026, curMonth=3; // 1-indexed month
+
+// Employee data store
 let EMPLOYEES=[
   {"code":"18143","name":"Bharathi Prasanth","team":"Technical Support Team","shifts":{"2026-03-01":"Shift A(6AM-2PM)","2026-03-02":"Shift A(6AM-2PM)","2026-03-03":"Shift A(6AM-2PM)","2026-03-04":"General Shift","2026-03-05":"General Shift","2026-03-06":"Weekly Off day","2026-03-07":"Shift B(2PM-10PM)","2026-03-08":"Shift B(2PM-10PM)","2026-03-09":"Shift C(10PM-6AM)","2026-03-10":"Shift C(10PM-6AM)","2026-03-11":"Shift C(10PM-6AM)","2026-03-12":"Shift C(10PM-6AM)","2026-03-13":"Shift C(10PM-6AM)","2026-03-14":"Shift C(10PM-6AM)","2026-03-15":"Shift C(10PM-6AM)","2026-03-16":"Weekly Off day","2026-03-17":"Weekly Off day","2026-03-18":"Shift B(2PM-10PM)","2026-03-19":"Shift A(6AM-2PM)","2026-03-20":"Shift A(6AM-2PM)","2026-03-21":"Shift A(6AM-2PM)","2026-03-22":"Weekly Off day","2026-03-23":"Shift B(2PM-10PM)","2026-03-24":"Shift B(2PM-10PM)","2026-03-25":"Shift A(6AM-2PM)","2026-03-26":"Shift B(2PM-10PM)","2026-03-27":"Shift B(2PM-10PM)","2026-03-28":"Weekly Off day","2026-03-29":"Shift A(6AM-2PM)","2026-03-30":"Shift A(6AM-2PM)","2026-03-31":"Shift A(6AM-2PM)"}},
   {"code":"18356","name":"Kaliraj Sankarraj","team":"Technical Support Team","shifts":{"2026-03-01":"Shift B(2PM-10PM)","2026-03-02":"Shift C(10PM-6AM)","2026-03-03":"Shift C(10PM-6AM)","2026-03-04":"Shift C(10PM-6AM)","2026-03-05":"Shift C(10PM-6AM)","2026-03-06":"Shift C(10PM-6AM)","2026-03-07":"Shift C(10PM-6AM)","2026-03-08":"Shift C(10PM-6AM)","2026-03-09":"Weekly Off day","2026-03-10":"Weekly Off day","2026-03-11":"Shift B(2PM-10PM)","2026-03-12":"Shift A(6AM-2PM)","2026-03-13":"Shift A(6AM-2PM)","2026-03-14":"Shift A(6AM-2PM)","2026-03-15":"Weekly Off day","2026-03-16":"Shift B(2PM-10PM)","2026-03-17":"Shift B(2PM-10PM)","2026-03-18":"Shift A(6AM-2PM)","2026-03-19":"Shift B(2PM-10PM)","2026-03-20":"Shift B(2PM-10PM)","2026-03-21":"Weekly Off day","2026-03-22":"Shift A(6AM-2PM)","2026-03-23":"Shift A(6AM-2PM)","2026-03-24":"Shift A(6AM-2PM)","2026-03-25":"General Shift","2026-03-26":"General Shift","2026-03-27":"Weekly Off day","2026-03-28":"Shift B(2PM-10PM)","2026-03-29":"Shift B(2PM-10PM)","2026-03-30":"Shift C(10PM-6AM)","2026-03-31":"Shift C(10PM-6AM)"}},
@@ -429,39 +442,81 @@ let EMPLOYEES=[
   {"code":"17827","name":"Janagan P","team":"Helpdesk Team","shifts":{"2026-03-01":"Weekly Off day","2026-03-02":"Shift C(10PM-6AM)","2026-03-03":"Shift C(10PM-6AM)","2026-03-04":"Shift C(10PM-6AM)","2026-03-05":"Shift C(10PM-6AM)","2026-03-06":"Shift C(10PM-6AM)","2026-03-07":"Shift C(10PM-6AM)","2026-03-08":"Shift C(10PM-6AM)","2026-03-09":"Shift B(2PM-10PM)","2026-03-10":"Shift B(2PM-10PM)","2026-03-11":"Weekly Off day","2026-03-12":"Shift B(2PM-10PM)","2026-03-13":"Shift B(2PM-10PM)","2026-03-14":"General Shift","2026-03-15":"Shift A(6AM-2PM)","2026-03-16":"Shift A(6AM-2PM)","2026-03-17":"General Shift","2026-03-18":"General Shift","2026-03-19":"Weekly Off day","2026-03-20":"Weekly Off day","2026-03-21":"Shift A(6AM-2PM)","2026-03-22":"Shift B(2PM-10PM)","2026-03-23":"Shift A(6AM-2PM)","2026-03-24":"Shift A(6AM-2PM)","2026-03-25":"Shift C(10PM-6AM)","2026-03-26":"Shift C(10PM-6AM)","2026-03-27":"Shift C(10PM-6AM)","2026-03-28":"Shift C(10PM-6AM)","2026-03-29":"Shift C(10PM-6AM)","2026-03-30":"Weekly Off day","2026-03-31":"Weekly Off day"}}
 ];
 
-// ── HELPERS ──────────────────────────────────────────────
-function dk(d){return`2026-03-${String(d).padStart(2,'0')}`;}
-function sCls(v,p='shift'){
-  if(!v)return`${p}-none`;
-  if(v.includes('Shift A'))return`${p}-a`;
-  if(v.includes('Shift B'))return`${p}-b`;
-  if(v.includes('Shift C'))return`${p}-c`;
-  if(v.includes('General'))return`${p}-g`;
-  if(v.includes('Weekly'))return`${p}-w`;
-  return`${p}-none`;
+// ── HELPERS ──────────────────────────────────────────────────────────
+
+// Normalise shift value: trim spaces + map variants
+function normShift(raw){
+  if(!raw) return '';
+  const s=String(raw).trim();
+  if(/shift\s*a/i.test(s)||s.includes('6AM')||s.includes('6am')) return SHIFT_A;
+  if(/shift\s*b/i.test(s)||s.includes('2PM')||s.includes('2pm')) return SHIFT_B;
+  if(/shift\s*c/i.test(s)||s.includes('10PM')||s.includes('10pm')) return SHIFT_C;
+  if(/general/i.test(s)) return SHIFT_G;
+  if(/weekly|week\s*off|off\s*day/i.test(s)) return SHIFT_W;
+  return s; // keep as-is if unrecognised
 }
+
+function dk(y,m,d){return`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
+function dkCur(d){return dk(curYear,curMonth,d);}
+
+function daysInMonth(y,m){return new Date(y,m,0).getDate();}
+function firstDOW(y,m){return new Date(y,m-1,1).getDay();}
+
+function sCls(v,p='s'){
+  const n=normShift(v);
+  if(n===SHIFT_A)return`${p}a`;
+  if(n===SHIFT_B)return`${p}b`;
+  if(n===SHIFT_C)return`${p}c`;
+  if(n===SHIFT_G)return`${p}g`;
+  if(n===SHIFT_W)return`${p}w`;
+  return`${p}n`;
+}
+
 function sShort(v){
-  if(!v)return'—';
-  if(v.includes('Shift A'))return'A';
-  if(v.includes('Shift B'))return'B';
-  if(v.includes('Shift C'))return'C';
-  if(v.includes('General'))return'GEN';
-  if(v.includes('Weekly'))return'OFF';
+  const n=normShift(v);
+  if(n===SHIFT_A)return'A';
+  if(n===SHIFT_B)return'B';
+  if(n===SHIFT_C)return'C';
+  if(n===SHIFT_G)return'GEN';
+  if(n===SHIFT_W)return'OFF';
   return'—';
 }
+
+// Stats across ALL months in employee's shifts data
 function calcStats(emp){
   let a=0,b=0,c=0,g=0,w=0;
   Object.values(emp.shifts).forEach(v=>{
-    if(v.includes('Shift A'))a++;
-    else if(v.includes('Shift B'))b++;
-    else if(v.includes('Shift C'))c++;
-    else if(v.includes('General'))g++;
-    else if(v.includes('Weekly'))w++;
+    const n=normShift(v);
+    if(n===SHIFT_A)a++;
+    else if(n===SHIFT_B)b++;
+    else if(n===SHIFT_C)c++;
+    else if(n===SHIFT_G)g++;
+    else if(n===SHIFT_W)w++;
   });
   return{a,b,c,g,w,total:a+b+c+g+w};
 }
+
+// Stats for current month only
+function calcMonthStats(emp){
+  let a=0,b=0,c=0,g=0,w=0;
+  const days=daysInMonth(curYear,curMonth);
+  for(let d=1;d<=days;d++){
+    const n=normShift(emp.shifts[dkCur(d)]||'');
+    if(n===SHIFT_A)a++;
+    else if(n===SHIFT_B)b++;
+    else if(n===SHIFT_C)c++;
+    else if(n===SHIFT_G)g++;
+    else if(n===SHIFT_W)w++;
+  }
+  return{a,b,c,g,w,total:a+b+c+g+w};
+}
+
 function ini(name){return name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();}
 function eIdx(code){return EMPLOYEES.findIndex(e=>e.code===code);}
+
+// Get unique teams sorted
+function getTeams(){return[...new Set(EMPLOYEES.map(e=>e.team))];}
+
 function getFiltered(){
   const team=document.getElementById('fTeam').value;
   const srch=document.getElementById('fSearch').value.toLowerCase().trim();
@@ -470,12 +525,15 @@ function getFiltered(){
     if(team&&emp.team!==team)return false;
     if(srch&&!emp.name.toLowerCase().includes(srch)&&!emp.code.toLowerCase().includes(srch))return false;
     if(shift){
-      const has=Object.values(emp.shifts).some(v=>{
-        if(shift==='A')return v.includes('Shift A');
-        if(shift==='B')return v.includes('Shift B');
-        if(shift==='C')return v.includes('Shift C');
-        if(shift==='G')return v.includes('General');
-        if(shift==='W')return v.includes('Weekly');
+      // check if this employee has this shift type in current month
+      const days=daysInMonth(curYear,curMonth);
+      const has=[...Array(days)].some((_,i)=>{
+        const n=normShift(emp.shifts[dkCur(i+1)]||'');
+        if(shift==='A')return n===SHIFT_A;
+        if(shift==='B')return n===SHIFT_B;
+        if(shift==='C')return n===SHIFT_C;
+        if(shift==='G')return n===SHIFT_G;
+        if(shift==='W')return n===SHIFT_W;
       });
       if(!has)return false;
     }
@@ -483,68 +541,108 @@ function getFiltered(){
   });
 }
 
-// ── SUMMARY BANNER ───────────────────────────────────────
+// ── MONTH NAVIGATION ─────────────────────────────────────────────────
+function changeMonth(delta){
+  curMonth+=delta;
+  if(curMonth>12){curMonth=1;curYear++;}
+  if(curMonth<1){curMonth=12;curYear--;}
+  updateMonthLabel();
+  rerender();
+}
+
+function goToToday(){
+  const now=new Date();
+  curYear=now.getFullYear();
+  curMonth=now.getMonth()+1;
+  updateMonthLabel();
+  rerender();
+}
+
+function updateMonthLabel(){
+  document.getElementById('mnav-label').textContent=`${MNAMES[curMonth-1]} ${curYear}`;
+}
+
+// ── TEAM FILTER DROPDOWN ─────────────────────────────────────────────
+function rebuildTeamFilter(){
+  const sel=document.getElementById('fTeam');
+  const cur=sel.value;
+  sel.innerHTML='<option value="">All Teams</option>'+getTeams().map(t=>`<option value="${t}">${t}</option>`).join('');
+  if(cur&&getTeams().includes(cur))sel.value=cur;
+  // Also rebuild add employee team dropdown
+  const nt=document.getElementById('nTeam');
+  nt.innerHTML=getTeams().map(t=>`<option value="${t}">${t}</option>`).join('');
+}
+
+// ── SUMMARY BANNER ────────────────────────────────────────────────────
 function renderSummary(){
   let ta=0,tb=0,tc=0,tg=0,tw=0;
-  EMPLOYEES.forEach(emp=>{
-    const s=calcStats(emp);
+  const emps=getFiltered();
+  // Count for current month only
+  emps.forEach(emp=>{
+    const s=calcMonthStats(emp);
     ta+=s.a;tb+=s.b;tc+=s.c;tg+=s.g;tw+=s.w;
   });
-  const total=ta+tb+tc+tg+tw;
-  document.getElementById('summaryBanner').innerHTML=`
-    <div class="sum-card"><div class="sum-label">Total Employees</div><div class="sum-val" style="color:var(--accent)">${EMPLOYEES.length}</div><div class="sum-sub">All Teams</div></div>
-    <div class="sum-card"><div class="sum-label">Shift A Days</div><div class="sum-val" style="color:var(--shiftA)">${ta}</div><div class="sum-sub">6AM – 2PM</div></div>
-    <div class="sum-card"><div class="sum-label">Shift B Days</div><div class="sum-val" style="color:var(--shiftB)">${tb}</div><div class="sum-sub">2PM – 10PM</div></div>
-    <div class="sum-card"><div class="sum-label">Shift C Days</div><div class="sum-val" style="color:var(--shiftC)">${tc}</div><div class="sum-sub">10PM – 6AM</div></div>
-    <div class="sum-card"><div class="sum-label">General Days</div><div class="sum-val" style="color:var(--general)">${tg}</div><div class="sum-sub">Office Hours</div></div>
-    <div class="sum-card"><div class="sum-label">Week Off Days</div><div class="sum-val" style="color:var(--woff)">${tw}</div><div class="sum-sub">Rest Days</div></div>
+  document.getElementById('sumBanner').innerHTML=`
+    <div class="sum-card"><div class="slbl">Employees</div><div class="sval" style="color:var(--accent)">${emps.length}</div><div class="ssub">${MNAMES[curMonth-1]} ${curYear}</div></div>
+    <div class="sum-card"><div class="slbl">Shift A Days</div><div class="sval" style="color:var(--sA)">${ta}</div><div class="ssub">6AM–2PM</div></div>
+    <div class="sum-card"><div class="slbl">Shift B Days</div><div class="sval" style="color:var(--sB)">${tb}</div><div class="ssub">2PM–10PM</div></div>
+    <div class="sum-card"><div class="slbl">Shift C Days</div><div class="sval" style="color:var(--sC)">${tc}</div><div class="ssub">10PM–6AM</div></div>
+    <div class="sum-card"><div class="slbl">General Days</div><div class="sval" style="color:var(--sG)">${tg}</div><div class="ssub">Office Hrs</div></div>
+    <div class="sum-card"><div class="slbl">Week Off</div><div class="sval" style="color:var(--sW)">${tw}</div><div class="ssub">Rest Days</div></div>
   `;
 }
 
-// ── STATS PANEL HTML ─────────────────────────────────────
+// ── STATS PANEL ───────────────────────────────────────────────────────
 function buildStatsPanel(emp){
-  const s=calcStats(emp);
+  const s=calcStats(emp);        // all-time
+  const sm=calcMonthStats(emp);  // current month
   const pct=(n)=>s.total?Math.round(n/s.total*100):0;
-  return`<div class="stats-panel">
-    <div class="sp-title">Shift Count</div>
-    <div class="sp-row sa">
-      <div><div class="sp-name">Shift A</div><div style="font-size:10px;color:var(--shiftA);opacity:.7">6AM–2PM</div>
-        <div class="sp-bar-wrap" style="width:90px"><div class="sp-bar" style="width:${pct(s.a)}%;background:var(--shiftA)"></div></div>
+  return`<div class="spanel">
+    <div class="sptitle">Shift Count</div>
+    <div style="font-size:10px;color:var(--muted);margin-bottom:4px;">This month / All time</div>
+    <div class="sprow ra">
+      <div><div class="spname">Shift A</div>
+        <div class="spbar"><div class="spbfill" style="width:${pct(s.a)}%;background:var(--sA)"></div></div>
       </div>
-      <div class="sp-count">${s.a}</div>
+      <div style="text-align:right"><div class="spcnt">${sm.a}</div><div style="font-size:9px;color:var(--sA);opacity:.7">${s.a} total</div></div>
     </div>
-    <div class="sp-row sb">
-      <div><div class="sp-name">Shift B</div><div style="font-size:10px;color:var(--shiftB);opacity:.7">2PM–10PM</div>
-        <div class="sp-bar-wrap" style="width:90px"><div class="sp-bar" style="width:${pct(s.b)}%;background:var(--shiftB)"></div></div>
+    <div class="sprow rb">
+      <div><div class="spname">Shift B</div>
+        <div class="spbar"><div class="spbfill" style="width:${pct(s.b)}%;background:var(--sB)"></div></div>
       </div>
-      <div class="sp-count">${s.b}</div>
+      <div style="text-align:right"><div class="spcnt">${sm.b}</div><div style="font-size:9px;color:var(--sB);opacity:.7">${s.b} total</div></div>
     </div>
-    <div class="sp-row sc">
-      <div><div class="sp-name">Shift C</div><div style="font-size:10px;color:var(--shiftC);opacity:.7">10PM–6AM</div>
-        <div class="sp-bar-wrap" style="width:90px"><div class="sp-bar" style="width:${pct(s.c)}%;background:var(--shiftC)"></div></div>
+    <div class="sprow rc">
+      <div><div class="spname">Shift C</div>
+        <div class="spbar"><div class="spbfill" style="width:${pct(s.c)}%;background:var(--sC)"></div></div>
       </div>
-      <div class="sp-count">${s.c}</div>
+      <div style="text-align:right"><div class="spcnt">${sm.c}</div><div style="font-size:9px;color:var(--sC);opacity:.7">${s.c} total</div></div>
     </div>
-    <div class="sp-row sg">
-      <div><div class="sp-name">General</div><div style="font-size:10px;color:var(--general);opacity:.7">Office Hrs</div>
-        <div class="sp-bar-wrap" style="width:90px"><div class="sp-bar" style="width:${pct(s.g)}%;background:var(--general)"></div></div>
+    <div class="sprow rg">
+      <div><div class="spname">General</div>
+        <div class="spbar"><div class="spbfill" style="width:${pct(s.g)}%;background:var(--sG)"></div></div>
       </div>
-      <div class="sp-count">${s.g}</div>
+      <div style="text-align:right"><div class="spcnt">${sm.g}</div><div style="font-size:9px;color:var(--sG);opacity:.7">${s.g} total</div></div>
     </div>
-    <div class="sp-row sw">
-      <div><div class="sp-name">Week Off</div><div style="font-size:10px;color:var(--woff);opacity:.7">Rest Day</div>
-        <div class="sp-bar-wrap" style="width:90px"><div class="sp-bar" style="width:${pct(s.w)}%;background:var(--woff)"></div></div>
+    <div class="sprow rw">
+      <div><div class="spname">Week Off</div>
+        <div class="spbar"><div class="spbfill" style="width:${pct(s.w)}%;background:var(--sW)"></div></div>
       </div>
-      <div class="sp-count">${s.w}</div>
+      <div style="text-align:right"><div class="spcnt">${sm.w}</div><div style="font-size:9px;color:var(--sW);opacity:.7">${s.w} total</div></div>
     </div>
-    <div class="sp-total">Total: ${s.total} days tracked</div>
+    <div class="sptot">${MNAMES[curMonth-1]}: ${sm.total} days &nbsp;|&nbsp; All: ${s.total}</div>
   </div>`;
 }
 
-// ── CALENDAR RENDER ──────────────────────────────────────
+// ── CALENDAR RENDER ───────────────────────────────────────────────────
 function renderCalendar(emps){
   const cv=document.getElementById('calView');
-  if(!emps.length){cv.innerHTML='<div class="no-results">No employees match the filters.</div>';return;}
+  if(!emps.length){cv.innerHTML='<div class="nores">No employees match the filters.</div>';return;}
+  const days=daysInMonth(curYear,curMonth);
+  const dow1=firstDOW(curYear,curMonth);
+  const today=new Date();
+  const isCurrentMonth=(today.getFullYear()===curYear&&today.getMonth()+1===curMonth);
+
   let html='',lastTeam='';
   const tc={};emps.forEach(e=>{tc[e.team]=(tc[e.team]||0)+1;});
 
@@ -552,45 +650,46 @@ function renderCalendar(emps){
     const gi=eIdx(emp.code);
     if(emp.team!==lastTeam){
       lastTeam=emp.team;
-      html+=`<div class="team-div">— ${emp.team} — <span class="tc-badge">${tc[emp.team]} members</span></div>`;
+      html+=`<div class="tdiv">— ${emp.team} — <span class="tcnt">${tc[emp.team]} members</span></div>`;
     }
     const color=COLORS[gi%COLORS.length];
-    const s=calcStats(emp);
-
-    // header count pills
+    const sm=calcMonthStats(emp);
     const pills=[
-      s.a?`<span class="cp cp-a">${s.a} <small>A</small></span>`:'',
-      s.b?`<span class="cp cp-b">${s.b} <small>B</small></span>`:'',
-      s.c?`<span class="cp cp-c">${s.c} <small>C</small></span>`:'',
-      s.g?`<span class="cp cp-g">${s.g} <small>Gen</small></span>`:'',
-      s.w?`<span class="cp cp-w">${s.w} <small>Off</small></span>`:'',
+      sm.a?`<span class="cp cpa">${sm.a} <small>A</small></span>`:'',
+      sm.b?`<span class="cp cpb">${sm.b} <small>B</small></span>`:'',
+      sm.c?`<span class="cp cpc">${sm.c} <small>C</small></span>`:'',
+      sm.g?`<span class="cp cpg">${sm.g} <small>Gen</small></span>`:'',
+      sm.w?`<span class="cp cpw">${sm.w} <small>Off</small></span>`:'',
     ].join('');
 
-    // calendar cells
     let cells=DNAMES.map(d=>`<div class="cdh">${d}</div>`).join('');
-    for(let i=0;i<M1DOW;i++)cells+=`<div class="cc empty"></div>`;
-    for(let d=1;d<=31;d++){
-      const key=dk(d),val=emp.shifts[key]||'',cls=sCls(val),sh=sShort(val);
-      cells+=`<div class="cc ${cls}" onclick="openEdit('${emp.code}','${key}','${val}')" title="${val||'Not set'}">
+    for(let i=0;i<dow1;i++) cells+=`<div class="cc empty"></div>`;
+    for(let d=1;d<=days;d++){
+      const key=dkCur(d);
+      const rawVal=emp.shifts[key]||'';
+      const val=normShift(rawVal);
+      const cls=sCls(val);
+      const sh=sShort(val);
+      const todayCls=(isCurrentMonth&&d===today.getDate())?' today':'';
+      const safeVal=val.replace(/'/g,"\\'");
+      cells+=`<div class="cc ${cls}${todayCls}" onclick="openEdit('${emp.code}','${key}','${safeVal}')" title="${val||'Not set — click to set'}">
         <span class="dn">${d}</span><span class="sl">${sh}</span>
       </div>`;
     }
 
-    html+=`<div class="emp-section" id="es-${gi}">
-      <div class="emp-header">
-        <div class="emp-avatar" style="background:${color}">${ini(emp.name)}</div>
-        <div class="emp-info">
-          <div class="emp-name">${emp.name}</div>
-          <div class="emp-meta">${emp.code} &nbsp;·&nbsp; ${emp.team}</div>
-        </div>
-        <div class="emp-counts">${pills}</div>
-        <div class="emp-hdr-btns">
-          <button class="ebt" onclick="openEditAll('${emp.code}')">✎ Edit All Days</button>
-        </div>
-        <span class="chevron" onclick="toggleSec(${gi})">▾</span>
+    html+=`<div class="esec" id="es-${gi}">
+      <div class="ehdr">
+        <div class="eavt" style="background:${color}">${ini(emp.name)}</div>
+        <div class="einf"><div class="ename">${emp.name}</div><div class="emeta">${emp.code} · ${emp.team}</div></div>
+        <div class="ecounts">${pills}</div>
+        <div class="ehbtns"><button class="ebt" onclick="openEditAll('${emp.code}')">✎ Edit All Days</button></div>
+        <span class="chev" onclick="toggleSec(${gi})">▾</span>
       </div>
-      <div class="emp-body" id="eb-${gi}">
-        <div class="cal-wrap"><div class="cal-grid">${cells}</div></div>
+      <div class="ebody" id="eb-${gi}">
+        <div class="calwrap">
+          <div class="cmonth-hdr">${MNAMES[curMonth-1]} ${curYear}</div>
+          <div class="cgrid">${cells}</div>
+        </div>
         ${buildStatsPanel(emp)}
       </div>
     </div>`;
@@ -598,282 +697,347 @@ function renderCalendar(emps){
   cv.innerHTML=html;
 }
 
-// ── TABLE RENDER ─────────────────────────────────────────
+// ── TABLE RENDER ──────────────────────────────────────────────────────
 function renderTable(emps){
-  let hh='<tr><th class="cc2">Code</th><th class="cn">Name</th><th class="ct">Team</th>';
-  for(let d=1;d<=31;d++){
-    const dow=(M1DOW+d-1)%7,wk=dow===0||dow===6;
+  const days=daysInMonth(curYear,curMonth);
+  const dow1=firstDOW(curYear,curMonth);
+  let hh=`<tr><th class="cco">Code</th><th class="cn">Name</th><th class="ct">Team</th>`;
+  for(let d=1;d<=days;d++){
+    const dow=(dow1+d-1)%7,wk=dow===0||dow===6;
     hh+=`<th style="${wk?'color:#475569':''}">${d}<br><span style="font-size:9px;font-weight:400">${DNAMES[dow]}</span></th>`;
   }
-  // count columns
-  hh+='<th style="background:#0e1a2e;border-left:1px solid #253550">A</th><th>B</th><th>C</th><th>GEN</th><th>OFF</th></tr>';
+  hh+=`<th style="background:#0e1a2e;border-left:1px solid #253550;color:var(--sA)">A</th><th style="color:var(--sB)">B</th><th style="color:var(--sC)">C</th><th style="color:var(--sG)">GEN</th><th style="color:var(--sW)">OFF</th></tr>`;
   document.getElementById('tHead').innerHTML=hh;
 
-  if(!emps.length){document.getElementById('tBody').innerHTML=`<tr><td colspan="39" style="text-align:center;padding:40px;color:var(--muted)">No results.</td></tr>`;return;}
+  if(!emps.length){document.getElementById('tBody').innerHTML=`<tr><td colspan="40" style="text-align:center;padding:40px;color:var(--muted)">No results.</td></tr>`;return;}
   let bh='',lastTeam='';
   emps.forEach(emp=>{
-    if(emp.team!==lastTeam){lastTeam=emp.team;bh+=`<tr class="tsep"><td colspan="39">${emp.team}</td></tr>`;}
+    if(emp.team!==lastTeam){lastTeam=emp.team;bh+=`<tr class="tsep"><td colspan="40">${emp.team}</td></tr>`;}
     const ts=emp.team.includes('Technical')?'Tech Sup':'Helpdesk';
-    const s=calcStats(emp);
-    bh+=`<tr>
-      <td class="cc2">${emp.code}</td>
-      <td class="cn">${emp.name}</td>
-      <td class="ct">${ts}</td>`;
-    for(let d=1;d<=31;d++){
-      const key=dk(d),val=emp.shifts[key]||'',cls=sCls(val,'cell'),sh=sShort(val);
-      bh+=`<td class="${cls}" onclick="openEdit('${emp.code}','${key}','${val}')" title="${val||'Not set'}">${sh}</td>`;
+    const sm=calcMonthStats(emp);
+    bh+=`<tr><td class="cco">${emp.code}</td><td class="cn">${emp.name}</td><td class="ct">${ts}</td>`;
+    for(let d=1;d<=days;d++){
+      const key=dkCur(d),rawVal=emp.shifts[key]||'',val=normShift(rawVal);
+      const cls=sCls(val,'c'),sh=sShort(val);
+      const safeVal=val.replace(/'/g,"\\'");
+      bh+=`<td class="${cls}" onclick="openEdit('${emp.code}','${key}','${safeVal}')" title="${val||'Not set'}">${sh}</td>`;
     }
-    bh+=`<td style="color:var(--shiftA);border-left:1px solid #253550;font-size:13px">${s.a}</td>
-      <td style="color:var(--shiftB);font-size:13px">${s.b}</td>
-      <td style="color:var(--shiftC);font-size:13px">${s.c}</td>
-      <td style="color:var(--general);font-size:13px">${s.g}</td>
-      <td style="color:var(--woff);font-size:13px">${s.w}</td>`;
+    bh+=`<td style="color:var(--sA);border-left:1px solid #253550">${sm.a}</td><td style="color:var(--sB)">${sm.b}</td><td style="color:var(--sC)">${sm.c}</td><td style="color:var(--sG)">${sm.g}</td><td style="color:var(--sW)">${sm.w}</td>`;
     bh+='</tr>';
   });
   document.getElementById('tBody').innerHTML=bh;
 }
 
-// ── EDIT SINGLE SHIFT ────────────────────────────────────
+// ── EDIT SINGLE SHIFT ─────────────────────────────────────────────────
 let _ec='',_ek='';
 function openEdit(code,key,val){
   _ec=code;_ek=key;
-  const emp=EMPLOYEES[eIdx(code)],d=parseInt(key.split('-')[2]),dow=(M1DOW+d-1)%7;
+  const emp=EMPLOYEES[eIdx(code)];
+  const parts=key.split('-');
+  const d=parseInt(parts[2]),m=parseInt(parts[1]),y=parseInt(parts[0]);
+  const dow=new Date(y,m-1,d).getDay();
   document.getElementById('editTitle').textContent=`Edit Shift — ${emp.name}`;
-  document.getElementById('editSub').textContent=`March ${d}, 2026 (${DNAMES[dow]})`;
-  document.getElementById('editSel').innerHTML=OPTS_FULL;
-  document.getElementById('editSel').value=val||'General Shift';
+  document.getElementById('editSub').textContent=`${d} ${MNAMES[m-1]} ${y} (${DNAMES[dow]})`;
+  document.getElementById('editSel').value=val||SHIFT_G;
   document.getElementById('editModal').classList.add('open');
 }
 function saveEdit(){
   const nv=document.getElementById('editSel').value;
   EMPLOYEES[eIdx(_ec)].shifts[_ek]=nv;
   closeM('editModal');rerender();
-  showToast(`✓ Updated March ${parseInt(_ek.split('-')[2])} for ${EMPLOYEES[eIdx(_ec)].name}`);
+  const d=parseInt(_ek.split('-')[2]);
+  showToast(`✓ ${d} ${MNAMES[curMonth-1]} updated for ${EMPLOYEES[eIdx(_ec)].name}`);
 }
 
-// ── EDIT ALL SHIFTS ───────────────────────────────────────
+// ── EDIT ALL SHIFTS (current month) ───────────────────────────────────
 let _eac='';
 function openEditAll(code){
   _eac=code;
   const emp=EMPLOYEES[eIdx(code)];
+  const days=daysInMonth(curYear,curMonth);
+  const dow1=firstDOW(curYear,curMonth);
   document.getElementById('eaTitle').textContent=`Edit All Shifts — ${emp.name}`;
-  document.getElementById('eaSub').textContent=`${emp.code} · ${emp.team}`;
-  let g=`<div class="ea-grid">`;
-  g+=DNAMES.map(d=>`<div class="ea-hdr">${d}</div>`).join('');
-  for(let i=0;i<M1DOW;i++)g+=`<div></div>`;
-  for(let d=1;d<=31;d++){
-    const key=dk(d),val=emp.shifts[key]||'General Shift',cls=sCls(val);
-    g+=`<div class="ea-cell"><span class="ea-dn">${d}</span>
-      <select id="ea-${d}" class="${cls}" onchange="this.className=sCls(this.value)">${OPTS_HTML}</select>
+  document.getElementById('eaSub').textContent=`${emp.code} · ${MNAMES[curMonth-1]} ${curYear}`;
+  let g=`<div class="eagrid">`;
+  g+=DNAMES.map(d=>`<div class="eahdr">${d}</div>`).join('');
+  for(let i=0;i<dow1;i++)g+=`<div></div>`;
+  for(let d=1;d<=days;d++){
+    const key=dkCur(d),val=normShift(emp.shifts[key]||SHIFT_G),cls=sCls(val);
+    g+=`<div class="eacell"><span class="eadn">${d}</span>
+      <select id="ea-${d}" class="${cls}" onchange="this.className=sCls(this.value)">${OPTS_SHORT}</select>
     </div>`;
   }
   g+='</div>';
   document.getElementById('eaGrid').innerHTML=g;
-  for(let d=1;d<=31;d++){
+  for(let d=1;d<=days;d++){
     const sel=document.getElementById(`ea-${d}`);
-    if(sel)sel.value=emp.shifts[dk(d)]||'General Shift';
+    if(sel)sel.value=normShift(emp.shifts[dkCur(d)]||SHIFT_G);
   }
   document.getElementById('eaModal').classList.add('open');
 }
 function saveAllShifts(){
   const i=eIdx(_eac);
-  for(let d=1;d<=31;d++){const sel=document.getElementById(`ea-${d}`);if(sel)EMPLOYEES[i].shifts[dk(d)]=sel.value;}
+  const days=daysInMonth(curYear,curMonth);
+  for(let d=1;d<=days;d++){
+    const sel=document.getElementById(`ea-${d}`);
+    if(sel)EMPLOYEES[i].shifts[dkCur(d)]=sel.value;
+  }
   closeM('eaModal');rerender();
-  showToast(`✓ All 31 days saved for ${EMPLOYEES[i].name}`);
+  showToast(`✓ All ${MNAMES[curMonth-1]} shifts saved for ${EMPLOYEES[i].name}`);
 }
 
-// ── ADD EMPLOYEE ─────────────────────────────────────────
-function openAddEmp(){document.getElementById('addModal').classList.add('open');}
+// ── ADD EMPLOYEE ──────────────────────────────────────────────────────
+function openAddEmp(){rebuildTeamFilter();document.getElementById('addModal').classList.add('open');}
 function saveNewEmp(){
   const code=document.getElementById('nCode').value.trim();
   const name=document.getElementById('nName').value.trim();
   const team=document.getElementById('nTeam').value;
   if(!code||!name){showToast('Fill employee code and name!','err');return;}
   if(EMPLOYEES.find(e=>e.code===code)){showToast('Employee code already exists!','err');return;}
-  const shifts={};for(let d=1;d<=31;d++)shifts[dk(d)]='General Shift';
-  EMPLOYEES.push({code,name,team,shifts});
+  EMPLOYEES.push({code,name,team,shifts:{}});
   document.getElementById('nCode').value='';document.getElementById('nName').value='';
-  closeM('addModal');rerender();
+  closeM('addModal');rebuildTeamFilter();rerender();
   showToast(`✓ ${name} added to ${team}`);
 }
 
-// ── IMPORT EXCEL ─────────────────────────────────────────
-let _importData=[];
+// ── IMPORT EXCEL (FIXED) ──────────────────────────────────────────────
+let _impData=[];
 
-function openImport(){
-  resetImport();
-  document.getElementById('importModal').classList.add('open');
-}
-
-function handleDrop(e){
-  e.preventDefault();
-  document.getElementById('dropZone').classList.remove('drag');
-  const file=e.dataTransfer.files[0];
-  if(file)handleFile(file);
-}
-
+function openImport(){resetImport();document.getElementById('importModal').classList.add('open');}
+function handleDrop(e){e.preventDefault();document.getElementById('dropZone').classList.remove('drag');if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0]);}
 function handleFile(file){
   if(!file)return;
   if(!file.name.match(/\.xlsx?$/i)){showToast('Please upload an .xlsx or .xls file','err');return;}
   const reader=new FileReader();
-  reader.onload=function(e){
+  reader.onload=function(ev){
     try{
-      const wb=XLSX.read(e.target.result,{type:'binary',cellDates:true});
-      _importData=parseImportedWorkbook(wb);
-      showImportPreview();
-    }catch(err){showToast('Could not read Excel file. Check format.','err');}
+      // Read with cellDates:false so dates come as numbers we parse ourselves
+      const wb=XLSX.read(ev.target.result,{type:'binary',cellDates:false,raw:false});
+      const result=parseWorkbook(wb);
+      _impData=result.employees;
+      dbg(result.log);
+      showImpPreview();
+    }catch(err){
+      showToast('Could not read Excel file: '+err.message,'err');
+      console.error(err);
+    }
   };
   reader.readAsBinaryString(file);
 }
 
-function parseImportedWorkbook(wb){
-  const results=[];
-  wb.SheetNames.forEach(sheetName=>{
-    const ws=wb.Sheets[sheetName];
-    const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
-    // Find header rows (rows containing 'Employee Code')
-    rows.forEach((row,ri)=>{
-      const r0=String(row[0]||'').trim();
-      const r1=String(row[1]||'').trim();
-      const r2=String(row[2]||'').trim();
-      if(r0==='Employee Code'&&r1==='Employee Name'&&r2==='Team'){
-        // this is a header row — parse dates from columns 3+
-        const dateKeys=[];
-        for(let ci=3;ci<row.length;ci++){
-          const cell=row[ci];
-          if(!cell&&cell!==0)continue;
-          let dateStr='';
-          if(cell instanceof Date){
-            const y=cell.getFullYear(),m=String(cell.getMonth()+1).padStart(2,'0'),d=String(cell.getDate()).padStart(2,'0');
-            dateStr=`${y}-${m}-${d}`;
-          } else {
-            const s=String(cell);
-            // try parse "2026-03-01" or serial number
-            if(s.match(/^\d{4}-\d{2}-\d{2}/))dateStr=s.slice(0,10);
-            else if(!isNaN(s)){
-              // Excel date serial
-              const d=XLSX.SSF.parse_date_code(parseFloat(s));
-              if(d)dateStr=`${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
-            }
-          }
-          dateKeys.push(dateStr||null);
-        }
-        // parse data rows until blank or next header
-        let r=ri+1;
-        while(r<rows.length){
-          const dr=rows[r];
-          const code=String(dr[0]||'').trim();
-          if(!code||code==='Employee Code'){r++;continue;}
-          // blank row = end of section
-          if(!dr[1]&&!dr[2]){r++;break;}
-          const name=String(dr[1]||'').trim();
-          const team=String(dr[2]||'').trim();
-          if(!name)break;
-          const shifts={};
-          for(let ci=3;ci<dr.length;ci++){
-            const dk2=dateKeys[ci-3];
-            if(!dk2)continue;
-            const sv=String(dr[ci]||'').trim();
-            if(sv)shifts[dk2]=sv;
-          }
-          results.push({code,name,team,shifts});
-          r++;
-        }
-      }
-    });
-  });
-  // deduplicate by code
-  const seen=new Set(),unique=[];
-  results.forEach(e=>{if(!seen.has(e.code)){seen.add(e.code);unique.push(e);}});
-  return unique;
+function xlSerialToDateStr(serial){
+  // Excel date serial to YYYY-MM-DD
+  // Excel epoch: Jan 0 1900 (but has leap year bug — treat 1 as Jan 1 1900)
+  const d=new Date(Date.UTC(1900,0,1)+(serial-2)*86400000);
+  const y=d.getUTCFullYear(),m=String(d.getUTCMonth()+1).padStart(2,'0'),dd=String(d.getUTCDate()).padStart(2,'0');
+  return`${y}-${m}-${dd}`;
 }
 
-function showImportPreview(){
-  const preview=document.getElementById('importPreview');
-  const list=document.getElementById('previewList');
-  const title=document.getElementById('previewTitle');
-
-  if(!_importData.length){
-    showToast('No employee data found in file. Check format.','warn');
-    return;
+function cellToDateStr(cell){
+  // cell could be: number (serial), string like "2026-03-01" or "01-Mar-2026" or "Mar 1 2026"
+  if(!cell&&cell!==0)return null;
+  if(typeof cell==='number'){
+    try{return xlSerialToDateStr(cell);}catch(e){return null;}
   }
+  const s=String(cell).trim();
+  // ISO format
+  const iso=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(iso)return`${iso[1]}-${iso[2].padStart(2,'0')}-${iso[3].padStart(2,'0')}`;
+  // Try JS Date parse for other formats
+  const parsed=new Date(s);
+  if(!isNaN(parsed.getTime())){
+    const y=parsed.getFullYear(),m=String(parsed.getMonth()+1).padStart(2,'0'),d=String(parsed.getDate()).padStart(2,'0');
+    if(y>1900&&y<2100)return`${y}-${m}-${d}`;
+  }
+  return null;
+}
 
-  // count new vs updates
-  let newCount=0,updateCount=0;
-  _importData.forEach(e=>{
-    if(EMPLOYEES.find(ex=>ex.code===e.code))updateCount++;
-    else newCount++;
+function parseWorkbook(wb){
+  const employees=[];
+  const log=[];
+  const seen=new Set();
+
+  wb.SheetNames.forEach(shName=>{
+    const ws=wb.Sheets[shName];
+    const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});
+    log.push(`Sheet: "${shName}" — ${rows.length} rows`);
+
+    rows.forEach((row,ri)=>{
+      // Detect header row: col0='Employee Code', col1='Employee Name', col2='Team'
+      const c0=String(row[0]||'').trim();
+      const c1=String(row[1]||'').trim();
+      const c2=String(row[2]||'').trim();
+      if(c0!=='Employee Code'||c1!=='Employee Name')return;
+
+      // Parse date columns (col 3 onwards)
+      const dateKeys=[];
+      for(let ci=3;ci<row.length;ci++){
+        const ds=cellToDateStr(row[ci]);
+        dateKeys.push(ds); // null if not a date
+      }
+      const validDates=dateKeys.filter(Boolean);
+      log.push(`  Header row ${ri}: found ${validDates.length} date columns`);
+      if(validDates.length>0)log.push(`  Dates: ${validDates[0]} → ${validDates[validDates.length-1]}`);
+
+      // Parse employee rows
+      let empCount=0;
+      for(let r=ri+1;r<rows.length;r++){
+        const dr=rows[r];
+        const code=String(dr[0]||'').trim();
+        // Stop at blank row or another header
+        if(!code){continue;}
+        if(code==='Employee Code')break;
+        const name=String(dr[1]||'').trim();
+        const team=String(dr[2]||'').trim();
+        if(!name)continue;
+
+        const shifts={};
+        for(let ci=3;ci<dr.length;ci++){
+          const dkey=dateKeys[ci-3];
+          if(!dkey)continue;
+          const rawSv=String(dr[ci]||'').trim();
+          if(!rawSv)continue;
+          const normed=normShift(rawSv);
+          shifts[dkey]=normed;
+        }
+
+        if(!seen.has(code)){
+          seen.add(code);
+          employees.push({code,name,team,shifts});
+          empCount++;
+        }
+      }
+      log.push(`  → Parsed ${empCount} employees`);
+    });
   });
+  log.push(`TOTAL: ${employees.length} employees found`);
+  return{employees,log};
+}
 
-  title.innerHTML=`Found <strong style="color:var(--accent)">${_importData.length} employees</strong> — <span style="color:var(--success)">${newCount} new</span>, <span style="color:var(--general)">${updateCount} will update</span>`;
+function dbg(lines){
+  const el=document.getElementById('dbgLog');
+  el.style.display='block';
+  el.innerHTML=lines.join('<br>');
+}
 
-  list.innerHTML=_importData.map(e=>{
+function showImpPreview(){
+  if(!_impData.length){showToast('No employee data found in file. Check the format matches Shift_master_.xlsx','warn');return;}
+  let newC=0,updC=0;
+  _impData.forEach(e=>{EMPLOYEES.find(ex=>ex.code===e.code)?updC++:newC++;});
+  document.getElementById('prevTitle').innerHTML=
+    `Found <strong style="color:var(--accent)">${_impData.length} employees</strong> &nbsp;—&nbsp; <span style="color:var(--ok)">${newC} new</span> &nbsp;·&nbsp; <span style="color:var(--sG)">${updC} will update</span>`;
+  document.getElementById('prevList').innerHTML=_impData.map(e=>{
     const isNew=!EMPLOYEES.find(ex=>ex.code===e.code);
-    const badge=isNew?`<span style="color:var(--success);font-size:10px">NEW</span>`:`<span style="color:var(--general);font-size:10px">UPDATE</span>`;
-    return`<div class="ip-row">${badge} <span class="ip-code">${e.code}</span><span class="ip-name">${e.name}</span><span class="ip-team">${e.team}</span></div>`;
+    const shiftCount=Object.keys(e.shifts).length;
+    const badge=isNew?`<span style="color:var(--ok);font-size:10px;font-weight:700">NEW</span>`:`<span style="color:var(--sG);font-size:10px;font-weight:700">UPDATE</span>`;
+    return`<div class="iprow">${badge}<span class="ipcode">${e.code}</span><span class="ipname">${e.name}</span><span class="ipteam">${e.team}</span><span style="color:var(--accent);font-size:10px">${shiftCount} days</span></div>`;
   }).join('');
-
-  preview.style.display='block';
-  document.getElementById('importBtn').style.display='inline-flex';
+  document.getElementById('impPrev').style.display='block';
+  document.getElementById('impBtn').style.display='inline-flex';
 }
 
 function confirmImport(){
   let added=0,updated=0;
-  _importData.forEach(imp=>{
+  _impData.forEach(imp=>{
     const idx=EMPLOYEES.findIndex(e=>e.code===imp.code);
     if(idx>=0){
-      // merge: update shifts from import but keep any manual edits
-      Object.assign(EMPLOYEES[idx].shifts,imp.shifts);
+      // Replace all imported shifts (overwrite with normalised values)
+      Object.keys(imp.shifts).forEach(k=>{EMPLOYEES[idx].shifts[k]=imp.shifts[k];});
       EMPLOYEES[idx].name=imp.name;
       EMPLOYEES[idx].team=imp.team;
       updated++;
-    } else {
-      // fill missing days with General Shift
-      for(let d=1;d<=31;d++){const k=dk(d);if(!imp.shifts[k])imp.shifts[k]='General Shift';}
+    }else{
       EMPLOYEES.push(imp);
       added++;
     }
   });
-  closeM('importModal');
-  resetImport();
-  rerender();
-  showToast(`✓ Imported: ${added} new, ${updated} updated`);
+  closeM('importModal');resetImport();
+  rebuildTeamFilter();rerender();
+  showToast(`✓ Imported: ${added} new employees, ${updated} updated`);
 }
 
 function resetImport(){
-  _importData=[];
-  document.getElementById('importPreview').style.display='none';
-  document.getElementById('importBtn').style.display='none';
-  document.getElementById('previewList').innerHTML='';
-  document.getElementById('fileInput').value='';
+  _impData=[];
+  document.getElementById('impPrev').style.display='none';
+  document.getElementById('impBtn').style.display='none';
+  document.getElementById('prevList').innerHTML='';
+  document.getElementById('dbgLog').style.display='none';
+  document.getElementById('fileInp').value='';
 }
 
-// ── VIEW / FILTER / EXPAND COLLAPSE ──────────────────────
+// ── EXPORT EXCEL ─────────────────────────────────────────────────────
+function exportExcel(){
+  const wb=XLSX.utils.book_new();
+  const monthStr=`${MNAMES[curMonth-1]} ${curYear}`;
+  const days=daysInMonth(curYear,curMonth);
+  const dow1=firstDOW(curYear,curMonth);
+  const teams=getTeams();
+
+  teams.forEach(team=>{
+    const emps=EMPLOYEES.filter(e=>e.team===team);
+    const hdr=['Employee Code','Employee Name','Team'];
+    for(let d=1;d<=days;d++){const dow=(dow1+d-1)%7;hdr.push(`${d} (${DNAMES[dow]})`);}
+    hdr.push('Shift A','Shift B','Shift C','General','Week Off');
+    const rows=[
+      ['TNDRC — Tamil Nadu Disaster Recovery Center, Trichy'],
+      [`${monthStr} Shift Roster | ${team}`],[],hdr,
+      ...emps.map(emp=>{
+        const s=calcMonthStats(emp);
+        const row=[emp.code,emp.name,emp.team];
+        for(let d=1;d<=days;d++)row.push(normShift(emp.shifts[dkCur(d)]||'')||'');
+        row.push(s.a,s.b,s.c,s.g,s.w);
+        return row;
+      })
+    ];
+    const ws=XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols']=[{wch:14},{wch:22},{wch:22},...Array(days).fill({wch:13}),{wch:8},{wch:8},{wch:8},{wch:8},{wch:8}];
+    XLSX.utils.book_append_sheet(wb,ws,team.replace(' Team','').trim().slice(0,30));
+  });
+
+  // All teams
+  const days2=daysInMonth(curYear,curMonth);
+  const hdrAll=['Employee Code','Employee Name','Team'];
+  for(let d=1;d<=days2;d++){const dow=(dow1+d-1)%7;hdrAll.push(`${d} (${DNAMES[dow]})`);}
+  hdrAll.push('Shift A','Shift B','Shift C','General','Week Off');
+  const allRows=[
+    ['TNDRC — Tamil Nadu Disaster Recovery Center, Trichy'],
+    [`${monthStr} Shift Roster — All Teams`],[],hdrAll,
+    ...EMPLOYEES.map(emp=>{
+      const s=calcMonthStats(emp);
+      const row=[emp.code,emp.name,emp.team];
+      for(let d=1;d<=days2;d++)row.push(normShift(emp.shifts[dkCur(d)]||'')||'');
+      row.push(s.a,s.b,s.c,s.g,s.w);
+      return row;
+    })
+  ];
+  const wsAll=XLSX.utils.aoa_to_sheet(allRows);
+  wsAll['!cols']=[{wch:14},{wch:22},{wch:22},...Array(days2).fill({wch:13}),{wch:8},{wch:8},{wch:8},{wch:8},{wch:8}];
+  XLSX.utils.book_append_sheet(wb,wsAll,'All Teams');
+
+  const fname=`TNDRC_Roster_${MNAMES[curMonth-1]}_${curYear}.xlsx`;
+  XLSX.writeFile(wb,fname);
+  showToast(`✓ Exported: ${fname}`);
+}
+
+// ── UI CONTROLS ───────────────────────────────────────────────────────
 let curView='cal';
 function setView(v){
   curView=v;
-  const emps=getFiltered();
-  if(v==='cal'){
-    document.getElementById('calView').style.display='block';
-    document.getElementById('tblView').style.display='none';
-    document.getElementById('btnCal').classList.add('active');
-    document.getElementById('btnTbl').classList.remove('active');
-    renderCalendar(emps);
-  }else{
-    document.getElementById('calView').style.display='none';
-    document.getElementById('tblView').style.display='block';
-    document.getElementById('btnCal').classList.remove('active');
-    document.getElementById('btnTbl').classList.add('active');
-    renderTable(emps);
-  }
+  document.getElementById('calView').style.display=v==='cal'?'block':'none';
+  document.getElementById('tblView').style.display=v==='tbl'?'block':'none';
+  document.getElementById('btnCal').classList.toggle('active',v==='cal');
+  document.getElementById('btnTbl').classList.toggle('active',v==='tbl');
+  rerender();
 }
 function applyFilters(){rerender();}
 function clearFilters(){
-  ['fTeam','fShift'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fTeam').value='';
+  document.getElementById('fShift').value='';
   document.getElementById('fSearch').value='';
   rerender();
 }
 function rerender(){
+  rebuildTeamFilter();
   renderSummary();
   const emps=getFiltered();
   if(curView==='cal')renderCalendar(emps);
@@ -888,67 +1052,19 @@ function toggleSec(i){
 function expandAll(){EMPLOYEES.forEach((_,i)=>{const s=document.getElementById(`es-${i}`),b=document.getElementById(`eb-${i}`);if(s&&b){s.classList.remove('collapsed');b.style.display='flex';}});}
 function collapseAll(){EMPLOYEES.forEach((_,i)=>{const s=document.getElementById(`es-${i}`),b=document.getElementById(`eb-${i}`);if(s&&b){s.classList.add('collapsed');b.style.display='none';}});}
 
-// ── EXPORT EXCEL ─────────────────────────────────────────
-function exportExcel(){
-  const wb=XLSX.utils.book_new();
-  const teams=[...new Set(EMPLOYEES.map(e=>e.team))];
-  teams.forEach(team=>{
-    const emps=EMPLOYEES.filter(e=>e.team===team);
-    const hdr=['Employee Code','Employee Name','Team'];
-    for(let d=1;d<=31;d++)hdr.push(`Mar ${d} (${DNAMES[(M1DOW+d-1)%7]})`);
-    hdr.push('Shift A','Shift B','Shift C','General','Week Off');
-    const rows=[
-      ['TNDRC — Tamil Nadu Disaster Recovery Center, Trichy'],
-      [`March 2026 Shift Roster | ${team}`],[],hdr,
-      ...emps.map(emp=>{
-        const s=calcStats(emp);
-        const row=[emp.code,emp.name,emp.team];
-        for(let d=1;d<=31;d++)row.push(emp.shifts[dk(d)]||'');
-        row.push(s.a,s.b,s.c,s.g,s.w);
-        return row;
-      })
-    ];
-    const ws=XLSX.utils.aoa_to_sheet(rows);
-    ws['!cols']=[{wch:14},{wch:22},{wch:22},...Array(31).fill({wch:14}),{wch:9},{wch:9},{wch:9},{wch:9},{wch:9}];
-    XLSX.utils.book_append_sheet(wb,ws,team.replace(' Team','').trim().slice(0,30));
-  });
-  // All teams
-  const hdrAll=['Employee Code','Employee Name','Team'];
-  for(let d=1;d<=31;d++)hdrAll.push(`Mar ${d}`);
-  hdrAll.push('Shift A','Shift B','Shift C','General','Week Off');
-  const allRows=[
-    ['TNDRC — Tamil Nadu Disaster Recovery Center, Trichy'],
-    ['March 2026 Shift Roster — All Teams'],[],hdrAll,
-    ...EMPLOYEES.map(emp=>{
-      const s=calcStats(emp);
-      const row=[emp.code,emp.name,emp.team];
-      for(let d=1;d<=31;d++)row.push(emp.shifts[dk(d)]||'');
-      row.push(s.a,s.b,s.c,s.g,s.w);
-      return row;
-    })
-  ];
-  const wsAll=XLSX.utils.aoa_to_sheet(allRows);
-  wsAll['!cols']=[{wch:14},{wch:22},{wch:22},...Array(31).fill({wch:14}),{wch:9},{wch:9},{wch:9},{wch:9},{wch:9}];
-  XLSX.utils.book_append_sheet(wb,wsAll,'All Teams');
-  XLSX.writeFile(wb,'TNDRC_Shift_Roster_March2026_Updated.xlsx');
-  showToast('✓ Excel downloaded with shift counts!');
-}
-
-// ── MODAL HELPERS ─────────────────────────────────────────
 function closeM(id){document.getElementById(id).classList.remove('open');}
-document.querySelectorAll('.modal-overlay').forEach(o=>{
-  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});
-});
+document.querySelectorAll('.mov').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});});
 
-// ── TOAST ─────────────────────────────────────────────────
 let _tt;
 function showToast(msg,type=''){
   const t=document.getElementById('toast');
   t.textContent=msg;t.className=`toast ${type} show`;
-  clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),3300);
+  clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),3500);
 }
 
-// ── INIT ──────────────────────────────────────────────────
+// ── INIT ──────────────────────────────────────────────────────────────
+updateMonthLabel();
+rebuildTeamFilter();
 renderSummary();
 renderCalendar(EMPLOYEES);
 </script>
